@@ -1,0 +1,20 @@
+version: "3.7"
+
+services:
+  # The Offline Geocoding and Polygon Service (Nominatim)
+  geo-search-db:
+    image: mediagis/nominatim:5.3
+    container_name: local-nominatim
+    ports:
+      - "8085:8080"
+    environment:
+      # Instructs the container to import the local file on first boot
+      IMPORT_WIKIPEDIA: "false" # Set true only if you need search ranking by Wikipedia importance
+      PBF_PATH: /nominatim/data/turkey-latest.osm.pbf
+    volumes:
+      - nominatim-data:/var/lib/postgresql
+      - ./data:/nominatim/data
+    restart: always
+
+volumes:
+  nominatim-data:
